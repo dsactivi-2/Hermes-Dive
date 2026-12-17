@@ -1,3 +1,17 @@
+ERGÄNZUNG ZUR MATERIALINVENTUR – 17.12.2026
+Diese Ergänzung aktualisiert den darunter dokumentierten Inventurstand. Der Vergleich erfolgte gegen das lokal vorhandene Archiv, nicht gegen einen unabhängig geprüften Upstream.
+
+Das Archiv hermes-agent-v1.0.5.tar.gz ist 117,3 MB groß. SHA-256: 78d0b3ecbf9544f6f485beb9208b51224d8f3a97680c87d8245e4cc5baed1c96. Die enthaltene README verweist auf https://github.com/NousResearch/hermes-agent; pyproject.toml nennt MIT.
+
+Der lokale Hermes-Quellbaum und das entpackte Archiv wurden rekursiv verglichen, mit Ausnahme von __pycache__ und *.pyc. Gemeinsame Dateien waren identisch. Zusätzlich im lokalen Baum: .build, .hermes, .web_ui_build.lock und apps/desktop/dist-webapp. Daraus folgt nicht, dass diese zusätzlichen Artefakte bereits vollständig geprüft oder reproduzierbar sind.
+Im lokalen .build/webapp-workspace sind .npmrc, package.json, pnpm-lock.yaml und pnpm-workspace.yaml byteidentisch zum Quellwurzelverzeichnis. apps/desktop und apps/shared waren beim Vergleich ohne node_modules, .cache und dist-webapp identisch; die ausgeschlossenen Artefakte wurden dadurch nicht geprüft.
+
+Veröffentlicht als Pre-release material-hermes-agent-v1.0.5: hermes-agent-v1.0.5.tar.gz sowie die lokalen Laufzeit-Snapshots hermes-live-voice-1.4.0-local.tar.gz und node-v26.15.0-darwin-arm64-local.tar.gz. Die Laufzeitarchive enthalten Abhängigkeiten, aber kein Sandbox-HOME; ihre Herkunft und Integrität wurden nicht unabhängig gegen die Anbieter geprüft.
+
+Lokale Laufzeiten: Node.js v26.15.0 für Darwin arm64 (222 MB) und ein separates Präfix für hermes-live-voice 1.4.0 (43 MB einschließlich node_modules). Dessen package.json nennt MIT, Node >=20 und https://github.com/bielcarpi/hermes-live-voice. bin/hermes-live verweist auf das installierte dist/cli.js. Die exakte Wiederherstellung der transitiven Abhängigkeiten wurde nicht getestet.
+
+Offen in #15: zusätzliche lokale Artefakte auf projektspezifische Änderungen und sichere Weitergabe prüfen, Herkunft und Integrität der Laufzeitkopien sowie die Wiederherstellung aus sauberem Checkout verifizieren. Sandbox-HOME mit Konfiguration, Zugangsdaten, Logs und Sitzungen nicht pauschal veröffentlichen. Der Stand ist keine Ende-zu-Ende-Freigabe des Projekts.
+
 AKTUALISIERTER ÜBERGABESTAND — 17.12.2026, 16:27 UTC
 Diese Ergänzung ersetzt überholte Aussagen zum Veröffentlichungs- und Issue-Status im historischen Text unten. Der technische Aufbau vom 16.12. ist vor weiterer Arbeit erneut zu prüfen.
 
