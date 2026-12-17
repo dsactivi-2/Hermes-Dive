@@ -1,0 +1,51 @@
+HANDOVER: HERMES-DIVE / ZWEI-ROLLEN-PROJEKT
+Stand: 17.12.2026. Für Hermes oder Codex zur späteren Weiterentwicklung.
+
+1. Ziel und Grenzen
+Ziel ist eine Architektur mit einer Voice-/Koordinationsrolle und einem Hermes/Cua-Worker. Sprachinteraktion soll weiterlaufen, während der Worker Aufgaben ausführt. Worker und Voice sollen getrennt stoppbar sein; Eingaben auf dem gemeinsamen Desktop müssen kontrolliert und synchronisiert werden. Ein- und ausgehende Webhooks für Nachrichten, Anrufe und Agentenaktivierung gehören zum Ziel.
+Die Lösung ist noch NICHT fertig. Weder eine vollständige Voice-Worker-Kette noch ein systemweiter Eingabe-Lock, ein praktisch bestätigter getrennter Stopp oder Webhooks sind implementiert und end-to-end getestet. Setup-Meldungen sind keine unabhängigen Funktionstests. Vorhandene Installation und Daten sollen als Alternative erhalten bleiben; nichts daraus überschreiben oder entfernen.
+
+2. Quellen und Dokumente
+Lokal: ~/Documents/Skydive/Zwei-Rollen-Hermes-Cua/ mit Projektjournal.txt, Uebergabe-und-Fortsetzung.txt und Statusübersicht Zwei-Rollen-Projekt.rtf. Das Journal enthält Verlauf, Entscheidungen, Tests und Tracker; die ältere Übergabe enthält Fortsetzungsprompts. Dieses Handover fasst den beobachteten Stand zusammen. Bei Abweichungen Zustand erneut prüfen und das Journal fortschreiben.
+GitHub: dsactivi-2/Hermes-Dive wurde als öffentliches Repository erstellt. Der Commit der drei lokalen Dokumente wurde durch die automatische Prüfung blockiert; eine ausdrückliche Freigabe für deren öffentliche Lesbarkeit steht noch aus. GitHub-Issues sind noch einzutragen. Keine README erstellen: diese Bitte wurde zurückgenommen.
+
+3. Was nachweislich funktioniert hat
+Auf einem MacBook Pro M2 Pro mit 16 GB RAM wurde die vorhandene Hermes-TUI nur mit Delegation getestet: 17+25 wurde per delegate_task asynchron abgeschlossen, Ergebnis 42. Das testete weder Cua noch Voice, Stopp oder Eingabe-Lock. Die TUI wurde danach normal beendet.
+Node.js v26.15.0 und npm 11.21.3 wurden getrennt unter ~/Skydive-Runtimes abgelegt. Hermes Live Voice 1.4.0 wurde in einem eigenen Prefix installiert. Ein offizielles Hermes-Agent-1.0.5-Quellarchiv liegt separat; es ist kein Git-Checkout. Die Webapp wurde gebaut und in einem getrennten HOME/HERMES_HOME über einen Loopback-Gateway geöffnet. Ein Modellprovider wurde dabei nicht gewählt.
+
+4. Letzter beobachteter Aufbau (16.12.; vor Weiterarbeit neu prüfen)
+Quellarchiv: ~/Skydive-Runtimes/hermes-agent-1.0.5; getrenntes HOME: ~/Skydive-Runtimes/hermes-sandbox-home-1.0.5. Webapp-Gateway wurde auf 127.0.0.1:9121 im Vordergrund gestartet. Ein getrenntes HOME ist nur Pfadtrennung, keine Sicherheitssandbox: uv nutzte teils den echten ~/.cache/uv und ein LaunchAgent wurde im echten Benutzerhome angelegt. Die bestehende Hermes-Desktop-App und Prozesse waren bei der letzten Prüfung sichtbar. Laufende Prozesse und Ports sind Momentaufnahmen, keine Zusicherung für heute.
+Das Live-Voice-Setup meldete lokale Modelle geladen, API bereit, Voice-Provider verifiziert und Gateway bereit. Der lokale Dienst lauschte zuletzt auf 127.0.0.1:8765. Das belegt keinen unabhängigen Mikrofon-, Worker- oder End-to-End-Test. Laut Setup wäre das Plugin in Hermes Market > Plugins einzuschalten und der Live-Voice-Knopf im Chat zu verwenden; beides wurde noch nicht getestet. Für den Hermes-Worker war kein Modellprovider gewählt. Ollama lief lokal, zeigte aber keine installierten Modelle.
+Hermes computer-use status meldete CuaDriver 0.52.0 und einen bereiten Runtime-Vertrag. Der Doctor scheiterte jedoch beim Initialize: Daemon-Vertrag 0.9.0 passt nicht zu SDK 0.8.0. Dabei wurde offenbar die vorhandene CuaDriver.app automatisch als Daemon gestartet. Keine TCC-Freigabe und kein erfolgreicher Computer-Use-Test. Herkunft, Version und Auswirkungen vor Änderungen prüfen; die bestehende Alternative nicht stoppen oder überschreiben.
+Der Terminal-Dokumentenzugriff wurde nach vorheriger Verweigerung mit Nutzerzustimmung auf den erneuten Anfragezustand zurückgesetzt. Es wurde dadurch kein Zugriff erteilt. Keine Zugangsdaten oder Schlüsselwerte in Dokumente übernehmen.
+
+5. Offene Architekturentscheidungen und Blocker
+- Isolation: Installations-, Daten-, Credential-, Cache-, Port- und Dienstpfade sowie Wechselwirkungen mit der Altinstallation prüfen. Ein separater HOME allein beweist keine Isolation.
+- Cua: Vertrags- und Versionskonflikt diagnostizieren; erst danach kontrolliert Berechtigungen und eine harmlose Desktop-Aktion testen.
+- Provider und Voice: geeigneten Modellprovider mit dem Nutzer klären; Plugin, Mikrofon, Ausgabe, Delegation und einen vollständigen Voice-zu-Worker-Rückweg unabhängig testen.
+- Stopp: Protokoll-v6-Dokumentation beschreibt kooperativen Abbruch eines konkreten Background-Tasks. Client-Schließen stoppt keine Arbeit; stopping ist nicht cancelled, unknown ist kein Erfolg. Interaktive Freigabe-Controls fehlen laut Doku. Verhalten praktisch prüfen und getrennten Voice-/Worker-Stopp entwerfen.
+- Eingabe-Lock: Gateway-exklusive Admission ist keine systemweite Synchronisierung mit Nutzer oder anderen Agenten. Ownership, Queue, Freigabe, Timeout, Abbruch und Fehlerfälle ausdrücklich modellieren und testen.
+- Webhooks: Eingangs- und Ausgangsereignisse, Quelle, Ziel, Authentisierung und konkrete Freigaben klären. Zuletzt meldete webhook list: Plattform nicht aktiviert. Dokumentation auf main muss nicht dem installierten Release entsprechen. Kein öffentlicher Endpoint wurde aktiviert.
+
+6. Empfohlene Fortsetzung in Reihenfolge
+1) Journal und ältere Übergabe lesen. Den tatsächlichen Zustand von Hermes, Voice, Cua, Ports, Diensten und Berechtigungen zunächst nur beobachten; Veränderungen seit 16.12. kennzeichnen. Vor jeder Änderung die betroffene Installation und Datenpfade identifizieren.
+2) Eine Bestandsaufnahme der beiden Alternativen erstellen. Den Cua-Konflikt samt konkreten Versionen und möglicher Reparaturoptionen untersuchen. Keine bestehende App, Dienste, Profile oder Daten ersetzen; vor Installation, Dienständerung oder neuen Berechtigungen Nutzerentscheidung einholen.
+3) Modellprovider auswählen und getrennt konfigurieren. Keine bestehenden Credentials kopieren oder in Log, GitHub oder Handover schreiben. Den Nutzer bei notwendiger Geheimniseingabe selbst handeln lassen.
+4) Kleine Tests in dieser Reihenfolge: Gateway-Gesundheit, Text-Delegation mit eindeutigem Ergebnis, Voice-Eingabe und -Ausgabe, dann Voice-Auftrag an Worker und Rückmeldung. Für jeden Test Datum, Ziel, Umgebung, erwartetes und tatsächliches Ergebnis, Fehler und Grenzen dokumentieren.
+5) Cua nach geklärtem Vertrag und Freigaben mit einer harmlosen Aktion prüfen. Erst danach Stopp und Lock entwickeln: konkurrierende Anfragen, Nutzerintervention, Worker-Abbruch während Aktion, Timeout, Fehler und Wiederaufnahme testen. Keine Laufzeit als sicher oder isoliert deklarieren, bevor die relevanten Tests bestanden sind.
+6) Webhook-Anforderungen und Empfänger klären, lokal und begrenzt testen, Signaturprüfung und Fehlerszenarien dokumentieren. Erst mit passender Freigabe externe Übertragung oder Veröffentlichung einrichten.
+7) Projektjournal und Tracker laufend aktualisieren. GitHub-Issues nach Kategorien anlegen; bereits fertige Punkte ebenfalls erfassen und nach Eintragung schließen. Keine verdeckten Erfolge behaupten. Entscheidungen mit Kontext, Alternativen und Folgen als ADRs festhalten, soweit nachvollziehbar.
+
+7. Abnahmekriterien
+- Voice bleibt nutzbar, während ein Worker eine Aufgabe ausführt; Ergebnis und Fehler werden korrekt zurückgemeldet.
+- Voice und konkreter Worker-Task können unabhängig gestoppt werden; bestätigte Stornierung ist von stopping und unknown unterscheidbar.
+- Zu jedem Zeitpunkt hat höchstens ein autorisierter Akteur den Desktop-Eingabezugriff; Nutzerintervention und Fehler geben den Lock definiert frei.
+- Cua-Aktionen, Provider und Voice laufen mit dokumentierten Versionen und Berechtigungen; eine harmlose End-to-End-Aufgabe ist reproduzierbar.
+- Ein- und ausgehende Webhook-Flows sind mit vereinbarten Quellen und Zielen getestet; keine ungewollte öffentliche Bindung oder Geheimnisse im Repository.
+- Altinstallation bleibt erhalten. Testprotokoll zeigt auch fehlgeschlagene und noch offene Tests.
+
+8. Nützliche Referenzen
+Hermes Live Voice: https://github.com/bielcarpi/hermes-live-voice (docs/setup.md und docs/background-tasks.md). Cua-Hermes-Anleitung: https://cua.ai/docs/cua-driver/guides/hermes. Hermes Agent: https://github.com/NousResearch/hermes-agent. Release- und Dokumentationsstände vor Anwendung abgleichen.
+
+9. Fortsetzungsprompt für Hermes oder Codex
+„Lies dieses Handover, Projektjournal.txt und Uebergabe-und-Fortsetzung.txt. Prüfe zuerst den aktuellen Zustand auf dem Mac, ohne die bestehende Hermes-Alternative zu verändern. Unterscheide Beobachtungen, Setup-Meldungen und ungetestete Ziele. Kläre den Cua-Vertragskonflikt und die tatsächliche Trennung von Daten, Diensten und Credentials. Schlage die kleinsten reversiblen nächsten Schritte vor und dokumentiere Tests, Entscheidungen, Fehler und offene Punkte. Entwickle danach die Zwei-Rollen-Lösung mit getrenntem Stopp, kontrolliertem Desktop-Eingabezugriff und vereinbarten Webhooks. Keine Geheimnisse in Dateien oder GitHub schreiben; bei neuen Installationen, Berechtigungen, externem Zugriff oder Providerwahl zunächst den Nutzer einbeziehen.“

@@ -1,0 +1,44 @@
+ISSUE-ENTWURF – Hermes-Dive
+Stand 17.12.2026. Lokal vorbereitet, noch NICHT in GitHub eingetragen. Status „geschlossen“ bedeutet der benannte Teil ist erledigt, nicht dass die gesamte Architektur fertig ist.
+
+OFFEN | bug, cua | Cua-Vertragskonflikt beim Doctor klären
+Doctor erhielt keine Antwort auf initialize; Daemon-Vertrag 0.9.0 passte nicht zu SDK 0.8.0. Herkunft und Version der vorhandenen CuaDriver.app, Nebenwirkungen und kompatiblen Weg prüfen, ohne die Altinstallation zu überschreiben. Abschluss: Doctor erfolgreich und harmlose Aktion nach erforderlichen Freigaben getestet.
+
+OFFEN | isolation, architecture | Pfad- und Diensttrennung der Alternativen verifizieren
+Getrenntes HOME/HERMES_HOME ist keine Sandbox. Cache und LaunchAgent berührten das echte Benutzerhome. Daten-, Credential-, Cache-, Port- und Dienstpfade sowie Wechselwirkungen dokumentieren und vor Migration oder Änderung absichern.
+
+OFFEN | voice, testing | Voice-Worker-End-to-End testen
+Setup meldete Voice bereit, aber Mikrofon, Ausgabe, Plugin-Aktivierung und Voice-Auftrag mit Worker-Rückmeldung wurden nicht unabhängig getestet. Modellprovider auswählen, dann die Kette mit Erwartung, Ergebnis und Fehlerfällen prüfen.
+
+OFFEN | provider, configuration | Modellprovider für getrennten Hermes-Worker wählen
+In der neuen Webapp wurde kein Provider gewählt; Ollama zeigte keine Modelle. Mit Nutzer geeigneten Provider und getrennte Konfiguration klären. Keine bestehenden Credentials kopieren oder dokumentieren.
+
+OFFEN | architecture, cancellation | Getrennten Stopp für Voice und Worker realisieren
+Konkreten Background-Task kooperativ abbrechen und bestätigte Zustände von stopping und unknown unterscheiden. Client-Schließen stoppt laut Doku keine Arbeit. Praktische Tests für Abbruch während Arbeit, Fehler und Wiederaufnahme ergänzen.
+
+OFFEN | architecture, input-lock | Kontrollierten Desktop-Eingabezugriff umsetzen
+Gateway-exklusive Admission ersetzt keinen systemweiten Lock. Ownership, Queue, Nutzerintervention, Timeout, Freigabe und Fehlerfälle entwerfen. Test: zu keinem Zeitpunkt konkurrierende Eingaben; Lock auch bei Abbruch zuverlässig frei.
+
+OFFEN | webhook, integration | Eingehende Webhooks ergänzen
+Ereignisquellen, Nachrichten-/Anrufarten, Aktivierung, Authentisierung und berechtigte Ziele klären. Plattform war zuletzt nicht aktiviert. Erst lokal begrenzt und dann nach konkreter Freigabe integrieren.
+
+OFFEN | webhook, integration | Ausgehende Webhooks ergänzen
+Empfänger, Ereignisse, Nutzlast, Fehlerbehandlung und Freigaben festlegen. Versand und Fehlerszenarien testen; keine ungewollte öffentliche Bindung.
+
+OFFEN | documentation, decision | Architekturentscheidungen als ADRs dokumentieren
+Kontext, Entscheidung, Alternativen, Konsequenzen und Status anhand des Journals nachzeichnen; unbekannte oder nicht getroffene Entscheidungen ausdrücklich offen lassen.
+
+GESCHLOSSEN | testing, delegation | Asynchrone Text-Delegation demonstrieren
+Am 16.12. wurde 17+25 per delegate_task abgeschlossen; Ergebnis 42. Das ist nur ein Texttest, kein Voice- oder Cua-Test.
+
+GESCHLOSSEN | runtime, setup | Node- und Live-Voice-Paket getrennt installieren
+Node.js v26.15.0 und npm 11.21.3 wurden separat abgelegt; hermes-live-voice 1.4.0 in eigenem Prefix installiert. Paketinstallation und Setup ersetzen keinen End-to-End-Test.
+
+GESCHLOSSEN | runtime, webapp | Getrennte Hermes-Webapp aufbauen
+Offizielles 1.0.5-Quellarchiv separat entpackt, Webapp gebaut und über Loopback geöffnet. Kein Modellprovider gewählt; Git-Checkout und vollständige Isolation sind nicht belegt.
+
+GESCHLOSSEN | voice, setup | Lokales Live-Voice-Setup ausführen
+Setup meldete lokale Modelle, API, Voice-Provider und Gateway bereit. Unabhängiger Mikrofon- und Worker-Test bleibt separat offen.
+
+GESCHLOSSEN | documentation | Projektjournal und Fortsetzungsunterlagen anlegen
+Journal und Übergabe wurden lokal im Projektordner gespeichert; die Dokumentation soll bei weiteren Arbeiten laufend aktualisiert werden.
