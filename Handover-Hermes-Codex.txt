@@ -1,3 +1,14 @@
+AKTUALISIERTER ÜBERGABESTAND — 17.12.2026, 16:27 UTC
+Diese Ergänzung ersetzt überholte Aussagen zum Veröffentlichungs- und Issue-Status im historischen Text unten. Der technische Aufbau vom 16.12. ist vor weiterer Arbeit erneut zu prüfen.
+
+Repository: dsactivi-2/Hermes-Dive ist öffentlich. Fünf Projektdokumente liegen auf main; unter Referenz/ liegen zwei allgemeine CUA-Dokumente. GitHub enthält 10 offene und 5 geschlossene Issues; der aktuelle Tracker ist maßgeblich. Issue #15 behandelt das noch ausstehende Inventar und die Bereitstellung von Projektcode und Laufzeitartefakten.
+
+Grenzen: Das Projekt ist nicht als fertig oder Ende-zu-Ende verifiziert anzusehen. Der lokale Code wurde nicht vollständig gegen Upstream abgeglichen. Das lokale Hermes-Quellarchiv ist 117,3 MB groß und nicht im Repository. Das Sandbox-HOME enthält Konfiguration, Logs und Sitzungsdaten; diese wurden nicht pauschal veröffentlicht. Der dort sichtbare memories-Ordner war bei der Prüfung leer. Laufzeiten und Quellarchiv sind weiterhin lokal; ein sauberer Checkout wurde nicht auf Wiederherstellbarkeit geprüft.
+
+Nächste Schritte: Zuerst #15 bearbeiten und projektbezogene Änderungen, Herkunft, Versionen und Abhängigkeiten sicher inventarisieren. Zugangsdaten und private Daten nicht veröffentlichen. Danach die offenen Issues anhand der tatsächlichen Umgebung prüfen: CUA-Vertragskonflikt (#1), Trennung der Alternativen (#2), Voice-Worker-End-to-End (#3), Provider (#4), separater Stopp (#5), Eingabe-Lock (#6), Webhooks (#7–8) und ADRs (#9). Tests mit Ziel, Ergebnis und Grenzen dokumentieren; keine unbelegten Erfolge behaupten. Bestehende Installation und Daten als Alternative erhalten.
+
+HISTORISCHER STAND UND DETAILLIERTE KONTEXTDOKUMENTATION
+
 HANDOVER: HERMES-DIVE / ZWEI-ROLLEN-PROJEKT
 Stand: 17.12.2026. Für Hermes oder Codex zur späteren Weiterentwicklung.
 
